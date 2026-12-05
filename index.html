@@ -1,94 +1,148 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
-<!-- Added by HTTrack -->
-<meta http-equiv="content-type" content="text/html;charset=UTF-8" /><!-- /Added by HTTrack -->
-
+<!doctype html>
+<html lang="nb">
 <head>
     <meta charset="utf-8">
-    <meta name="title" content="Infinity Crown">
-    <meta name="theme-color" content="#5764bb">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="the official site for Infinity Crown">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Infinity Crown AS i Sandnes tilbyr webutvikling, nettsidehjelp og IT-rådgivning for bedrifter.">
+    <meta name="theme-color" content="#190f13">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Infinity Crown">
-    <meta property="og:url" content="index.html">
-    <meta property="og:description" content="the official site for Infinity Crown">
-    <link rel="icon" type="image/x-icon" href="https://nidushan.com/assets/img/crown.png" />
-    <link rel="stylesheet" href="assets/css/fonts.min.css">
-    <link rel="stylesheet" href="assets/css/master.min.css">
-    <link rel="stylesheet" href="assets/css/animation.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Julius+Sans+One&display=swap" rel="stylesheet">
-    <title>INFINITY CROWN AS</title>
-
-    <style>
-        /* Style for video container */
-        .video-container {
-            position: relative;
-            width: 100%;
-            padding-bottom: 56.25%; /* 16:9 aspect ratio (height:width) */
-        }
-        
-        /* Style for video */
-        .video-container video {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-        }
-    </style>
+    <meta property="og:title" content="INFINITY CROWN AS | Webutvikling og IT-rådgivning">
+    <meta property="og:description" content="Infinity Crown AS i Sandnes tilbyr webutvikling, nettsidehjelp og IT-rådgivning for bedrifter.">
+    <meta property="og:locale" content="nb_NO">
+    <meta property="og:url" content="https://infinitycrown.no/">
+    <link rel="canonical" href="https://infinitycrown.no/">
+    <link rel="icon" href="assets/favicon.ico">
+    <link rel="stylesheet" href="assets/css/agency.css">
+    <title>INFINITY CROWN AS | Webutvikling og IT-rådgivning</title>
 </head>
-
 <body>
-    <div class="video-container">
-        <video class="fadeIn" disablePictureInPicture disableRemotePlayback id="vid" playsinline autoplay loop>
-            <source src="" type="video/mp4" id="sourcevid" />
-        </video>
-    </div>
+    <a class="skip-link" href="#main">Hopp til innhold</a>
+    <header class="site-header dark">
+        <div class="header-inner wrap">
+            <a class="wordmark" href="./">
+                <img src="assets/logo.png" alt="" width="76" height="76">
+                INFINITY CROWN AS
+            </a>
+            <nav class="site-nav site-nav--desktop" aria-label="Hovedmeny">
+                <a href="#services">Tjenester</a>
+                <a href="#work">Prosjekter</a>
+                <a href="#contact">Kontakt</a>
+            </nav>
+            <details class="mobile-menu">
+                <summary class="menu-trigger" aria-label="Meny">
+                    <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+                </summary>
+                <nav class="site-nav site-nav--mobile" aria-label="Hovedmeny">
+                    <a href="#services">Tjenester</a>
+                    <a href="#work">Prosjekter</a>
+                    <a href="#contact">Kontakt</a>
+                </nav>
+            </details>
+        </div>
+    </header>
 
-    <div class="font-left animated fadeInDown no-select">
-        <br>
-        <p class="font-light font-white title">INFINITY CROWN AS</p>
-        <br><a class="font-bold font-white link" id="website" href="https://infinitycrown.no"
-            target="_blank">infinitycrown&#46;no</a>
-        <br><a class="font-bold font-white link" id="shop" href="https://web.infinitycrown.no/"
-            target="_blank">konsultasjon</a>
-        <br><a class="font-bold font-white link" id="portfolio" href="https://web.infinitycrown.no/pages/portfolio"
-            target="_blank">portefølje</a>
-        <br><a class="font-bold font-white link" id="email" href="mailto:info@infinitycrown.no"
-            target="_blank">info@infinitycrown.no</a>
-        <br><a class="font-bold font-white link" id="business">organisasjonsnummer: 937 343 841</a>
-         <br><a href="https://infinitycrown.ca"><img src="assets/canada.png" style="cursor: pointer;"></a> <a href="https://infinitycrown.no"><img src="assets/no.png" style="cursor: pointer;"></a>
-    </div>
-    <div class="font-left-bottom animated fadeInUp no-select">
-        <a class="font-bold font-white subtext" href="privacy-policy/" target="_blank">privacy</a>
-        <p class="font-light font-white no-margin subtext">&copy; <span id="website">infinitycrown.no</span> 2019 -
-            <script>
-                document.write(new Date().getFullYear())
-            </script>
-        </p>
-        <noscript>
-            <p class="font-light font-white no-margin subtext">JavaScript is disabled, website may not function as
-                intended&#46;</p>
-        </noscript>
-        <br>
-    </div>
-    <div class="font-right-bottom animated fadeInUp no-select">
-        <a class="font-bold font-white subtext" href="#" id="videoButton" onclick="videoPlay()">resume video</a>
-        <a class="font-light font-white no-margin subtext hide"> / </a>
-        <a class="font-bold font-white subtext hide" href="#" id="audioButton" onclick="audioPlay()">mute video</a>
-        <!--<p class="font-light font-white no-margin subtext" id="cake">I like cake</p>-->
-        <br>
-    </div>
+    <main id="main" tabindex="-1">
+        <section class="hero dark" aria-labelledby="hero-title">
+            <div class="intro wrap">
+                <div class="intro-copy">
+                    <h1 id="hero-title">Webutvikling og<br> IT-rådgivning</h1>
+                    <p>Vi bygger sikre, skalerbare nettsider og IT-løsninger for bedrifter i Norden og Nord-Amerika, med kompetanse på sky, cybersikkerhet og integrasjoner på tvers av plattformer. Og når noe ryker, får vi det opp og gå igjen.</p>
+                    <a class="button" href="#contact">Fortell om prosjektet</a>
+                </div>
+            </div>
+            <figure class="hero-art" aria-hidden="true">
+                <picture>
+                    <source media="(max-width: 46rem)" srcset="assets/copper-crown-mobile.jpg" width="720" height="720">
+                    <img src="assets/copper-crown.jpg" alt="" width="1508" height="996" fetchpriority="high">
+                </picture>
+            </figure>
+        </section>
 
-    <script src="../cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"
-        integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg=="
-        crossorigin="anonymous"></script>
-    <script src="assets/js/video.min.js"></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+        <section class="services-band" id="services" tabindex="-1" aria-labelledby="services-title">
+            <div class="services wrap">
+                <h2 id="services-title">Tjenester</h2>
+                <ul class="services-list" role="list">
+                    <li class="service">
+                        <details>
+                            <summary>
+                                <span class="service-name">Webutvikling</span>
+                                <span class="toggle" aria-hidden="true"></span>
+                            </summary>
+                            <div class="service-content">
+                                <p>Nye nettsider for bedrifter og forbedringer av eksisterende sider, fra oppsett til mobilvisning.</p>
+                            </div>
+                        </details>
+                    </li>
+                    <li class="service">
+                        <details>
+                            <summary>
+                                <span class="service-name">Nettsidehjelp</span>
+                                <span class="toggle" aria-hidden="true"></span>
+                            </summary>
+                            <div class="service-content">
+                                <p>Hjelp med oppdateringer, feil på nettsiden, domener, DNS og webhotell.</p>
+                            </div>
+                        </details>
+                    </li>
+                    <li class="service">
+                        <details>
+                            <summary>
+                                <span class="service-name">IT-rådgivning</span>
+                                <span class="toggle" aria-hidden="true"></span>
+                            </summary>
+                            <div class="service-content">
+                                <p>Råd om hva dere bør bygge, hvilke verktøy dere trenger, og hva som bør fikses først.</p>
+                            </div>
+                        </details>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="work-band dark" id="work" tabindex="-1" aria-labelledby="work-title">
+            <div class="work wrap">
+                <div class="work-copy">
+                    <h2 id="work-title">Perfect Gentleman</h2>
+                    <p>Nettside for en barbersalong med prisliste, åpningstider og informasjon om timebestilling.</p>
+                    <a class="text-link" href="https://web.infinitycrown.no/pages/portfolio">Se porteføljen</a>
+                </div>
+                <figure class="project-photo">
+                    <img src="perfect-gentleman/assets/studio-empty-chairs.webp"
+                        alt="Barberstoler og speil hos Perfect Gentleman" width="680" height="510" loading="lazy">
+                    <figcaption><a class="text-link" href="https://perfectgentleman.no/">Besøk nettsiden til Perfect Gentleman</a></figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="contact-band" id="contact" tabindex="-1" aria-labelledby="contact-title">
+            <div class="contact wrap">
+                <h2 id="contact-title">Hva trenger dere hjelp med?</h2>
+                <div class="contact-details">
+                    <p>Fortell oss hva dere vil bygge, eller hva som må fikses. Send gjerne en lenke til dagens nettside.</p>
+                    <div class="contact-actions">
+                        <a class="button" href="https://web.infinitycrown.ca/pages/contact" hreflang="en-CA">Kontaktside</a>
+                        <a class="text-link" href="mailto:info@infinitycrown.no">info@infinitycrown.no</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer wrap dark">
+        <div>
+            <a class="wordmark footer-brand" href="./">
+                <img src="assets/no.png" alt="Norge" width="24" height="24">
+                INFINITY CROWN AS
+            </a>
+            <p>Org.nr. 937 343 841</p>
+            <p>&copy; infinitycrown.no, siden 2019</p>
+        </div>
+        <div class="footer-links">
+            <a href="https://web.infinitycrown.no/">Konsultasjon</a>
+            <a href="privacy-policy/">Personvern</a>
+            <a href="https://infinitycrown.ca/" hreflang="en-CA">Canada</a>
+        </div>
+    </footer>
+    <script src="assets/js/agency.js" defer></script>
 </body>
-
 </html>
-<!-- Site generated for 174.88.145.52 at unix 1644095249 took 0.040234088897705 seconds for a desktop device -->
