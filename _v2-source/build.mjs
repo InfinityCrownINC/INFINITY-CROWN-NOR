@@ -28,15 +28,26 @@ const themeTokens = usedTokens.map(name => '    ' + name + ': ' + theme.tokens[n
 const marker = 'CROWN_ROOM_CONTENT';
 const themeShell = renderToStaticMarkup(createElement(Theme, {theme}, marker));
 const read = path => readFile(new URL(path, import.meta.url), 'utf8');
-const write = (path, content) => writeFile(new URL('../v2/' + path, import.meta.url), content);
+const write = (path, content) => writeFile(new URL('../' + path, import.meta.url), content);
 const local = JSON.parse(await read('site.json'));
 const html = await read('page.html');
+const redirect = await read('redirect.html');
 const header = await read('header.html');
 const footer = await read('footer.html');
 const css = await read('crown-room.css');
 const js = await read('menu.js');
 
-await mkdir(new URL('../v2/privacy-policy/', import.meta.url), {recursive: true});
+function fill(template, values) {
+    return template.replace(/\{\{(\w+)\}\}/g, (_, name) => {
+        if (typeof values[name] !== 'string') throw new Error('Missing field ' + name);
+        return values[name];
+    });
+}
+
+await Promise.all([
+    mkdir(new URL('../privacy-policy/', import.meta.url), {recursive: true}),
+    mkdir(new URL('../v2/privacy-policy/', import.meta.url), {recursive: true}),
+]);
 for (const isPolicy of [false, true]) {
     const key = isPolicy ? 'policy' : 'home';
     const pagePath = isPolicy ? 'privacy-policy/' : '';
@@ -44,27 +55,22 @@ for (const isPolicy of [false, true]) {
     const fields = {
         ...local,
         ...local[key],
-        body: themeShell.replace(marker, () => header + "{{content}}" + footer),
         policy: isPolicy ? ' aria-current="page"' : '',
-        url: local.domain + '/v2/' + pagePath,
-        canonical: local.domain + '/' + (isPolicy ? pagePath : 'v2/'),
+        canonical: local.domain + '/' + pagePath,
         root: base,
-        assets: base + '../assets/',
+        assets: base + 'assets/',
         layout: isPolicy ? 'policy-page' : 'home-page',
-        content: await read(key + '.html'),
     };
-    const page = html.replace(/\{\{body\}\}/g, () => fields.body)
-        .replace(/\{\{(\w+)\}\}/g, (marker, name) => {
-            if (typeof fields[name] !== 'string') throw new Error('Missing field ' + name);
-            return fields[name];
-        });
-    // The localized parts use the same relative paths as the shell.
-    await write(pagePath + 'index.html', page.replace(/\{\{(\w+)\}\}/g, (marker, name) => {
-        if (typeof fields[name] !== 'string') throw new Error('Missing field ' + name);
-        return fields[name];
-    }));
+    const content = fill(header + await read(key + '.html') + footer, fields);
+    const body = themeShell.replace(marker, () => content);
+    fields.destination = isPolicy ? '../../privacy-policy/' : '../';
+
+    await Promise.all([
+        write(pagePath + 'index.html', fill(html, {...fields, body})),
+        write('v2/' + pagePath + 'index.html', fill(redirect, fields)),
+    ]);
 }
 await Promise.all([
-    write('crown-room.css', css.replace('{{themeTokens}}', themeTokens)),
-    write('menu.js', js),
+    write('assets/css/crown-room.css', css.replace('{{themeTokens}}', themeTokens)),
+    write('assets/js/crown-room.js', js),
 ]);

@@ -1,5 +1,5 @@
-# Crown Room v2
+# Infinity Crown website
 
-This repository builds its own localized site. Edit the templates, locale data or stylesheet in this directory, then run `npm ci` and `npm run build` from here with Node.js 24 or later.
+This repository builds its own localized Crown Room site. Edit the templates, locale data or stylesheet in this directory, then run `npm ci` and `npm run build` here with Node.js 24 or later.
 
-The output in `../v2/` is the GitHub Pages site. Keep the generated files with their source when committing. Serve from the repository root to preview `/v2/` and its privacy page, which reference existing assets in `../assets/`.
+GitHub Pages serves the generated homepage and privacy page from the repository root. The build also generates the matching redirects under `/v2/`. The previous site lives in `/v1/` and uses its original stylesheet and script.
