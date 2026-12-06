@@ -1,0 +1,31 @@
+{
+  "company": "INFINITY CROWN AS",
+  "consultation": "Konsultasjon",
+  "consultationUrl": "https://web.infinitycrown.no/",
+  "contact": "Kontakt",
+  "copyright": "infinitycrown.no, siden 2019",
+  "country": "Norge",
+  "domain": "https://infinitycrown.no",
+  "flag": "no.png",
+  "footerNav": "Lenker i bunnteksten",
+  "lang": "nb",
+  "locale": "nb_NO",
+  "mainNav": "Hovedmeny",
+  "market": "Canada",
+  "marketLang": "en-CA",
+  "marketUrl": "https://infinitycrown.ca/",
+  "menu": "Meny",
+  "privacy": "Personvern",
+  "registration": "Org.nr. 937 343 841",
+  "services": "Tjenester",
+  "skip": "Hopp til innhold",
+  "work": "Prosjekter",
+  "home": {
+    "title": "INFINITY CROWN AS | Webutvikling og IT-rådgivning",
+    "description": "Infinity Crown AS i Sandnes tilbyr webutvikling, nettsidehjelp og IT-rådgivning for bedrifter."
+  },
+  "policy": {
+    "title": "Personvernerklæring | INFINITY CROWN AS",
+    "description": "Personvernerklæring for infinitycrown.no"
+  }
+}

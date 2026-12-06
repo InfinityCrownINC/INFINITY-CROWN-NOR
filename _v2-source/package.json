@@ -1,0 +1,13 @@
+{
+  "name": "infinity-crown-room",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "engines": { "node": ">=24" },
+  "dependencies": {
+    "@astryxdesign/core": "0.7.19",
+    "@astryxdesign/theme-neutral": "0.7.19",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

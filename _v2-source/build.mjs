@@ -1,0 +1,70 @@
+import {registerHooks} from 'node:module';
+import {mkdir, readFile, writeFile} from 'node:fs/promises';
+
+registerHooks({
+    load(url, context, next) {
+        // The generated Astryx entry imports browser stylesheets.
+        // Generate the extended theme CSS separately for the static site.
+        if (url.endsWith('.css')) return {format: 'module', source: '', shortCircuit: true};
+        return next(url, context);
+    },
+});
+
+const {createElement} = await import('react');
+const {renderToStaticMarkup} = await import('react-dom/server');
+const {Theme, defineTheme} = await import('@astryxdesign/core/theme');
+const {themes, defaultThemeSlug} = await import('./astryx-themes.js');
+
+const theme = defineTheme({
+    name: 'crown-room',
+    extends: themes[defaultThemeSlug],
+    tokens: {
+        '--color-accent': ['#8a4a2c', '#f7bd98'],
+        '--duration-fast': '240ms',
+    },
+});
+const usedTokens = ['--color-accent', '--duration-fast'];
+const themeTokens = usedTokens.map(name => '    ' + name + ': ' + theme.tokens[name] + ';').join('\n');
+const marker = 'CROWN_ROOM_CONTENT';
+const themeShell = renderToStaticMarkup(createElement(Theme, {theme}, marker));
+const read = path => readFile(new URL(path, import.meta.url), 'utf8');
+const write = (path, content) => writeFile(new URL('../v2/' + path, import.meta.url), content);
+const local = JSON.parse(await read('site.json'));
+const html = await read('page.html');
+const header = await read('header.html');
+const footer = await read('footer.html');
+const css = await read('crown-room.css');
+const js = await read('menu.js');
+
+await mkdir(new URL('../v2/privacy-policy/', import.meta.url), {recursive: true});
+for (const isPolicy of [false, true]) {
+    const key = isPolicy ? 'policy' : 'home';
+    const pagePath = isPolicy ? 'privacy-policy/' : '';
+    const base = isPolicy ? '../' : './';
+    const fields = {
+        ...local,
+        ...local[key],
+        body: themeShell.replace(marker, () => header + "{{content}}" + footer),
+        policy: isPolicy ? ' aria-current="page"' : '',
+        url: local.domain + '/v2/' + pagePath,
+        canonical: local.domain + '/' + (isPolicy ? pagePath : 'v2/'),
+        root: base,
+        assets: base + '../assets/',
+        layout: isPolicy ? 'policy-page' : 'home-page',
+        content: await read(key + '.html'),
+    };
+    const page = html.replace(/\{\{body\}\}/g, () => fields.body)
+        .replace(/\{\{(\w+)\}\}/g, (marker, name) => {
+            if (typeof fields[name] !== 'string') throw new Error('Missing field ' + name);
+            return fields[name];
+        });
+    // The localized parts use the same relative paths as the shell.
+    await write(pagePath + 'index.html', page.replace(/\{\{(\w+)\}\}/g, (marker, name) => {
+        if (typeof fields[name] !== 'string') throw new Error('Missing field ' + name);
+        return fields[name];
+    }));
+}
+await Promise.all([
+    write('crown-room.css', css.replace('{{themeTokens}}', themeTokens)),
+    write('menu.js', js),
+]);
